@@ -1,26 +1,608 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-gold-50: #fff9e0;
+  --color-gold-100: #ffe9a0;
+  --color-gold-200: #ffd54f;
+  --color-gold-300: #ffca28;
+  --color-gold-400: #e6ac00;
+  --color-gold-500: #c49000;
+  --color-gold-600: #9a7000;
+  --color-gold-700: #7a5800;
+  --color-gold-800: #5a4000;
+  --color-gold-900: #3a2800;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-parchment: #d4c5a0;
+  --color-parchment-dark: #b8a882;
+  --color-parchment-light: #e8dcc8;
+
+  --color-mana: #5cb3ff;
+  --color-health: #e63946;
+  --color-xp: #8bd82a;
+  --color-rage: #ff4444;
+  --color-epic: #a855f7;
+
+  --color-wc-bg: #080810;
+  --color-wc-surface: #13132a;
+  --color-wc-card: #111128;
+  --color-wc-border: #252550;
+  --color-wc-text: #f0e6d0;
+  --color-wc-text-dim: #9a8e7a;
+
+  --font-display: "Cinzel", serif;
+  --font-body: "Inter", sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-wc-bg);
+  color: var(--color-wc-text);
+  font-family: var(--font-body);
+}
+
+/* ============================================
+   WARCRAFT UI PRIMITIVES
+   ============================================ */
+
+/* Gold ornate border frame */
+.wc-frame {
+  border: 2px solid var(--color-gold-600);
+  box-shadow:
+    inset 0 0 20px rgba(200, 168, 78, 0.05),
+    0 0 15px rgba(200, 168, 78, 0.1);
+  position: relative;
+}
+
+.wc-frame::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(200, 168, 78, 0.2);
+  pointer-events: none;
+}
+
+/* Parchment background */
+.wc-parchment {
+  background: linear-gradient(
+    135deg,
+    #2a2218 0%,
+    #1e1a14 25%,
+    #252015 50%,
+    #1e1a14 75%,
+    #2a2218 100%
+  );
+}
+
+/* Gold glow effect */
+.wc-glow {
+  text-shadow:
+    0 0 10px rgba(200, 168, 78, 0.5),
+    0 0 20px rgba(200, 168, 78, 0.3),
+    0 0 40px rgba(200, 168, 78, 0.1);
+}
+
+/* Mana glow */
+.wc-mana-glow {
+  text-shadow:
+    0 0 10px rgba(74, 158, 255, 0.5),
+    0 0 20px rgba(74, 158, 255, 0.3);
+}
+
+/* Stone/metal surface */
+.wc-stone {
+  background: linear-gradient(
+    180deg,
+    #1e1e32 0%,
+    #16162a 50%,
+    #12122a 100%
+  );
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes wc-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes wc-pulse-gold {
+  0%, 100% { box-shadow: 0 0 5px rgba(200, 168, 78, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(200, 168, 78, 0.6), 0 0 40px rgba(200, 168, 78, 0.2); }
+}
+
+@keyframes wc-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes wc-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes wc-glow-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.animate-float {
+  animation: wc-float 3s ease-in-out infinite;
+}
+
+.animate-pulse-gold {
+  animation: wc-pulse-gold 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  animation: wc-shimmer 3s linear infinite;
+}
+
+.animate-fade-in {
+  animation: wc-fade-in 0.6s ease-out forwards;
+}
+
+/* ============================================
+   WARCRAFT BUTTON STYLES
+   ============================================ */
+
+.wc-btn {
+  position: relative;
+  padding: 12px 32px;
+  background: linear-gradient(180deg, #5a4a1e 0%, #3a2a0e 50%, #4a3a18 100%);
+  border: 2px solid var(--color-gold-500);
+  color: var(--color-gold-100);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+
+.wc-btn:hover {
+  background: linear-gradient(180deg, #6a5a2e 0%, #4a3a1e 50%, #5a4a28 100%);
+  box-shadow: 0 0 20px rgba(200, 168, 78, 0.4);
+  border-color: var(--color-gold-300);
+}
+
+.wc-btn:active {
+  transform: scale(0.97);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.wc-btn-primary {
+  background: linear-gradient(180deg, #7a6a2e 0%, #5a4a1e 50%, #6a5a28 100%);
+  border-color: var(--color-gold-300);
+  box-shadow: 0 0 10px rgba(200, 168, 78, 0.3);
+}
+
+/* ============================================
+   STAT BARS
+   ============================================ */
+
+.stat-bar {
+  height: 16px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 1px;
+  transition: width 1s ease-out;
+  position: relative;
+}
+
+.stat-bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-wc-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-700);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-600);
+}
+
+/* ============================================
+   CHARACTER SHEET (for image export)
+   ============================================ */
+
+.character-sheet {
+  background: linear-gradient(
+    135deg,
+    #1a1520 0%,
+    #12101e 30%,
+    #181425 50%,
+    #12101e 70%,
+    #1a1520 100%
+  );
+  border: 3px solid var(--color-gold-500);
+  position: relative;
+}
+
+.character-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(200, 168, 78, 0.3);
+  pointer-events: none;
+}
+
+.character-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(200, 168, 78, 0.1);
+  pointer-events: none;
+}
+
+/* Corner ornaments for character sheet */
+.wc-corner-tl, .wc-corner-tr, .wc-corner-bl, .wc-corner-br {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--color-gold-400);
+}
+
+.wc-corner-tl { top: -1px; left: -1px; border-top: 3px solid; border-left: 3px solid; }
+.wc-corner-tr { top: -1px; right: -1px; border-top: 3px solid; border-right: 3px solid; }
+.wc-corner-bl { bottom: -1px; left: -1px; border-bottom: 3px solid; border-left: 3px solid; }
+.wc-corner-br { bottom: -1px; right: -1px; border-bottom: 3px solid; border-right: 3px solid; }
+
+/* Talent tree node */
+.talent-node {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--color-gold-600);
+  background: linear-gradient(135deg, #2a2040 0%, #1a1530 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.talent-node:hover {
+  border-color: var(--color-gold-300);
+  box-shadow: 0 0 12px rgba(200, 168, 78, 0.5);
+}
+
+.talent-node.active {
+  border-color: var(--color-gold-300);
+  background: linear-gradient(135deg, #3a3050 0%, #2a2540 100%);
+  box-shadow: 0 0 8px rgba(200, 168, 78, 0.4);
+}
+
+/* ============================================
+   SCROLL REVEAL
+   ============================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ============================================
+   LOADING SCREEN
+   ============================================ */
+
+@keyframes wc-loading-bar {
+  0% { width: 0%; }
+  10% { width: 12%; }
+  25% { width: 28%; }
+  40% { width: 45%; }
+  50% { width: 52%; }
+  65% { width: 73%; }
+  75% { width: 84%; }
+  85% { width: 91%; }
+  95% { width: 97%; }
+  100% { width: 100%; }
+}
+
+@keyframes wc-loading-tip-fade {
+  0%, 100% { opacity: 0; }
+  10%, 90% { opacity: 1; }
+}
+
+.loading-bar-fill {
+  animation: wc-loading-bar 3s ease-out forwards;
+}
+
+/* ============================================
+   ACHIEVEMENT TOAST
+   ============================================ */
+
+@keyframes wc-achievement-in {
+  0% { transform: translateX(120%); opacity: 0; }
+  10% { transform: translateX(0); opacity: 1; }
+  90% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+
+.achievement-toast {
+  animation: wc-achievement-in 4s ease-in-out forwards;
+}
+
+/* ============================================
+   TYPING INDICATOR
+   ============================================ */
+
+@keyframes wc-typing-dot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+.typing-dot:nth-child(1) { animation: wc-typing-dot 1.4s infinite 0s; }
+.typing-dot:nth-child(2) { animation: wc-typing-dot 1.4s infinite 0.2s; }
+.typing-dot:nth-child(3) { animation: wc-typing-dot 1.4s infinite 0.4s; }
+
+/* ============================================
+   ENDORSEMENT SPARKLE
+   ============================================ */
+
+@keyframes wc-sparkle {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+.sparkle-burst {
+  animation: wc-sparkle 0.6s ease-out forwards;
+}
+
+/* ============================================
+   EPIC LOOT DROP
+   ============================================ */
+
+@keyframes wc-loot-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.4)); }
+  50% { filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.8)) drop-shadow(0 0 20px rgba(168, 85, 247, 0.3)); }
+}
+
+.epic-glow {
+  animation: wc-loot-glow 2s ease-in-out infinite;
+}
+
+/* ============================================
+   STAGGERED FEED ANIMATION
+   ============================================ */
+
+@keyframes wc-feed-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.feed-card-enter {
+  animation: wc-feed-in 0.5s ease-out forwards;
+}
+
+/* ============================================
+   RANDOM ENCOUNTER FLASH
+   ============================================ */
+
+@keyframes wc-encounter-flash {
+  0% { opacity: 0; }
+  5% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes wc-encounter-slide {
+  0% { transform: translateY(-20px) scale(0.9); }
+  10% { transform: translateY(0) scale(1); }
+  90% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-20px) scale(0.9); }
+}
+
+/* ============================================
+   HOVER TOOLTIP
+   ============================================ */
+
+.wc-tooltip {
+  position: relative;
+}
+
+.wc-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 8px;
+  background: #1a1520;
+  border: 1px solid var(--color-gold-600);
+  color: var(--color-gold-200);
+  font-size: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 50;
+}
+
+.wc-tooltip:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* ============================================
+   HORDE THEME OVERRIDES
+   ============================================ */
+
+[data-theme="horde"] {
+  --color-gold-50: #ffe0e0;
+  --color-gold-100: #ffa0a0;
+  --color-gold-200: #ff4f4f;
+  --color-gold-300: #ff2828;
+  --color-gold-400: #e60000;
+  --color-gold-500: #c40000;
+  --color-gold-600: #9a0000;
+  --color-gold-700: #7a0000;
+  --color-gold-800: #5a0000;
+  --color-gold-900: #3a0000;
+
+  --color-parchment: #a0a0a0;
+  --color-parchment-dark: #828282;
+  --color-parchment-light: #c8c0c0;
+
+  --color-mana: #ff5c5c;
+  --color-epic: #ff4444;
+
+  --color-wc-bg: #0a0808;
+  --color-wc-surface: #1a1010;
+  --color-wc-card: #1c1010;
+  --color-wc-border: #3a1515;
+  --color-wc-text: #f0d0d0;
+  --color-wc-text-dim: #9a7a7a;
+}
+
+[data-theme="horde"] .wc-parchment {
+  background: linear-gradient(
+    135deg,
+    #2a1818 0%,
+    #1e1414 25%,
+    #251515 50%,
+    #1e1414 75%,
+    #2a1818 100%
+  );
+}
+
+[data-theme="horde"] .wc-glow {
+  text-shadow:
+    0 0 10px rgba(200, 40, 40, 0.5),
+    0 0 20px rgba(200, 40, 40, 0.3),
+    0 0 40px rgba(200, 40, 40, 0.1);
+}
+
+[data-theme="horde"] .wc-stone {
+  background: linear-gradient(
+    180deg,
+    #1e1010 0%,
+    #161010 50%,
+    #120e0e 100%
+  );
+}
+
+[data-theme="horde"] .wc-frame {
+  border-color: var(--color-gold-600);
+  box-shadow:
+    inset 0 0 20px rgba(200, 40, 40, 0.05),
+    0 0 15px rgba(200, 40, 40, 0.1);
+}
+
+[data-theme="horde"] .wc-frame::before {
+  border-color: rgba(200, 40, 40, 0.2);
+}
+
+[data-theme="horde"] .wc-btn {
+  background: linear-gradient(180deg, #5a1e1e 0%, #3a0e0e 50%, #4a1818 100%);
+  border-color: var(--color-gold-500);
+}
+
+[data-theme="horde"] .wc-btn:hover {
+  background: linear-gradient(180deg, #6a2e2e 0%, #4a1e1e 50%, #5a2828 100%);
+  box-shadow: 0 0 20px rgba(200, 40, 40, 0.4);
+  border-color: var(--color-gold-300);
+}
+
+[data-theme="horde"] .wc-btn-primary {
+  background: linear-gradient(180deg, #7a2e2e 0%, #5a1e1e 50%, #6a2828 100%);
+  border-color: var(--color-gold-300);
+  box-shadow: 0 0 10px rgba(200, 40, 40, 0.3);
+}
+
+[data-theme="horde"] .character-sheet {
+  background: linear-gradient(
+    135deg,
+    #1a1015 0%,
+    #120e12 30%,
+    #181018 50%,
+    #120e12 70%,
+    #1a1015 100%
+  );
+  border-color: var(--color-gold-500);
+}
+
+[data-theme="horde"] .character-sheet::before {
+  border-color: rgba(200, 40, 40, 0.3);
+}
+
+[data-theme="horde"] .character-sheet::after {
+  border-color: rgba(200, 40, 40, 0.1);
+}
+
+[data-theme="horde"] .wc-corner-tl,
+[data-theme="horde"] .wc-corner-tr,
+[data-theme="horde"] .wc-corner-bl,
+[data-theme="horde"] .wc-corner-br {
+  border-color: var(--color-gold-400);
+}
+
+[data-theme="horde"] .talent-node {
+  border-color: var(--color-gold-600);
+  background: linear-gradient(135deg, #2a1520 0%, #1a1015 100%);
+}
+
+[data-theme="horde"] .talent-node:hover {
+  border-color: var(--color-gold-300);
+  box-shadow: 0 0 12px rgba(200, 40, 40, 0.5);
+}
+
+[data-theme="horde"] .talent-node.active {
+  border-color: var(--color-gold-300);
+  background: linear-gradient(135deg, #3a2030 0%, #2a1525 100%);
+  box-shadow: 0 0 8px rgba(200, 40, 40, 0.4);
+}
+
+@keyframes wc-pulse-horde {
+  0%, 100% { box-shadow: 0 0 5px rgba(200, 40, 40, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(200, 40, 40, 0.6), 0 0 40px rgba(200, 40, 40, 0.2); }
+}
+
+[data-theme="horde"] .animate-pulse-gold {
+  animation: wc-pulse-horde 2s ease-in-out infinite;
+}
+
+[data-theme="horde"] ::-webkit-scrollbar-thumb {
+  background: var(--color-gold-700);
+}
+
+[data-theme="horde"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-600);
 }

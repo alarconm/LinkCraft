@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5e6b8"/>
+      <stop offset="50%" stop-color="#c8a84e"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="6" fill="#0c0c14"/>
+  <rect x="1" y="1" width="30" height="30" rx="5" fill="none" stroke="#8b6914" stroke-width="1"/>
+  <!-- Crossed swords -->
+  <g fill="url(#g)">
+    <!-- Left sword -->
+    <rect x="8" y="4" width="2.5" height="18" rx="0.5" transform="rotate(-25 9.25 13)"/>
+    <rect x="5" y="16" width="8" height="2" rx="0.5" transform="rotate(-25 9 17)"/>
+    <!-- Right sword -->
+    <rect x="21.5" y="4" width="2.5" height="18" rx="0.5" transform="rotate(25 22.75 13)"/>
+    <rect x="19" y="16" width="8" height="2" rx="0.5" transform="rotate(25 23 17)"/>
+  </g>
+  <!-- L letter -->
+  <text x="16" y="24" text-anchor="middle" font-family="serif" font-weight="bold" font-size="11" fill="#f5e6b8">L</text>
+</svg>
